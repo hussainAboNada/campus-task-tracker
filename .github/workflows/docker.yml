@@ -1,0 +1,27 @@
+name: Verify Docker deployment
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the Docker image
+        run: docker build --progress=plain -t campus-task-tracker:ci .
+
+      - name: Run the container and verify the app
+        run: |
+          docker run -d --name tracker-ci -p 127.0.0.1:8000:8000 campus-task-tracker:ci
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8000/health
+          echo
+          docker ps --filter name=tracker-ci
+          curl -fsS http://127.0.0.1:8000/ | grep -F 'Campus Task Tracker'
+
+      - name: Clean up
+        if: always()
+        run: docker rm -f tracker-ci || true
