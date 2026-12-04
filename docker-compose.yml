@@ -1,0 +1,10 @@
+services:
+  tracker:
+    build: .
+    image: campus-task-tracker:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - tracker-data:/data
+volumes:
+  tracker-data:

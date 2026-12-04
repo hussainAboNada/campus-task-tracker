@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Task Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Campus Task Tracker</h1>
+      <p>Keep track of coursework and due dates.</p>
+    </header>
+    <section aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a task</h2>
+      <form class="task-form" method="post" action="/tasks">
+        <label>Task title<input name="title" maxlength="100" required placeholder="Read chapter 3"></label>
+        <label>Course<input name="course" maxlength="60" required placeholder="Operating Systems"></label>
+        <label><span>Due date <small>(optional)</small></span><input name="due" type="date"></label>
+        <button type="submit">Add task</button>
+      </form>
+    </section>
+    <section aria-labelledby="tasks-heading">
+      <div class="section-heading">
+        <h2 id="tasks-heading">Your tasks</h2>
+        <p>{{summary}}</p>
+      </div>
+      <ul>{{tasks}}</ul>
+    </section>
+  </main>
+</body>
+</html>
