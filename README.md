@@ -74,3 +74,40 @@ The [GitHub Actions workflow](.github/workflows/docker.yml) builds the Docker im
 ## Attribution
 
 Original coursework project written for this assignment. No existing application codebase was used.
+
+
+## Deploy on an Ubuntu VPS
+
+Connect to the VPS over SSH or through the provider’s console. Install Git if needed with `sudo apt update` and `sudo apt install -y git`. If Docker is missing, follow the [Docker Engine installation guide for Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
+
+Verify both tools and clone this repository. For a private repository, authenticate on the VPS with an authorized GitHub account or a read-only deploy key.
+
+```sh
+git --version
+sudo docker version
+git clone https://github.com/hussainAboNada/campus-task-tracker.git
+cd campus-task-tracker
+```
+
+Build and start the container. The named volume stores the SQLite database across container replacements. The port mapping publishes the application on port 8000 of the VPS.
+
+```sh
+sudo docker build -t campus-task-tracker:production .
+sudo docker run -d --name campus-task-tracker-production \
+  --restart unless-stopped \
+  -p 8000:8000 \
+  -v campus-task-tracker-production-data:/data \
+  campus-task-tracker:production
+sudo docker ps --filter name=campus-task-tracker-production
+curl -fsS http://127.0.0.1:8000/health
+```
+
+Allow traffic to TCP port 8000 in the VPS provider’s network settings if required. From another device, open the home page and check that `/health` returns `{"status":"ok"}`.
+
+### Production URL
+
+Pending deployment. After verification, record the public URL here and in the repository’s **About → Website** field. With direct VPS access, the URL takes the form `http://<VPS_PUBLIC_IP>:8000`.
+
+### Assignment 3 evidence
+
+Save screenshots of the Git and Docker version checks, repository clone, Docker image build, running container, and successful public browser or API response in `docs/screenshots/`. Record what happened during deployment in `docs/notes.md`.
