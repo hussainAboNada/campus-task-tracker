@@ -10,10 +10,10 @@ The project files were uploaded to GitHub together. The Docker workflow was then
 
 ## Assignment 3 deployment
 
-The project was deployed on 25 December 2026 in GitHub Codespaces, a cloud Linux environment. It is not a traditional VPS.
+The project was deployed on 25 December 2026 on GitHub Codespaces. It is a cloud Linux machine, not a normal VPS.
 
-- **Provider:** The suggested provider, Claw Cloud Run, closed in May 2026. Azure for Students did not accept the account. Codespaces was used because it includes Git and Docker and needed no payment card.
-- **Editor connection:** The browser editor did not connect while its tab was in the background. It connected after the tab was reloaded and kept in front.
-- **Port forwarding:** The container answered on port 8000 inside the codespace, but its forwarded address failed at first because the port was not detected. Adding port 8000 in the Ports panel fixed it.
-- **Saved data:** A sample task was still present after the container was restarted, so the named volume kept the data.
-- **Limits:** The forwarded address is private to the GitHub account and works only while the codespace is running. A permanent public address needs a VPS.
+- **Choosing the server:** Claw Cloud Run was the first choice, but it closed in May 2026. Azure for Students did not accept the account. GitHub Codespaces was used because it is free to start, needs no bank card, and already has Git and Docker.
+- **The editor did not open:** The Codespaces page did not connect when its tab was in the background. It worked after reloading the page and keeping the tab open in front.
+- **The link did not work at first:** The app was running on port 8000, but the link did not open. Codespaces had not found the port. Adding port 8000 by hand in the Ports tab fixed it.
+- **Saving the data:** A task was added and then the container was restarted. The task was still there because the data is saved in a Docker volume.
+- **What is still missing:** The link is private and works only when the codespace is running. A link that is always open needs a real VPS. The steps for that are in the README.
