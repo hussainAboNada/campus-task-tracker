@@ -104,10 +104,26 @@ curl -fsS http://127.0.0.1:8000/health
 
 Allow traffic to TCP port 8000 in the VPS provider’s network settings if required. From another device, open the home page and check that `/health` returns `{"status":"ok"}`.
 
+## Deploy on GitHub Codespaces
+
+Assignment 3 was deployed on GitHub Codespaces, a cloud Linux environment that already includes Git and Docker. It is not a traditional VPS.
+
+1. On the repository page, select **Code**, then **Codespaces**, and create a codespace on `main`.
+2. In its terminal, run the clone, build and run commands from the VPS section. `sudo` is not needed.
+3. In the **Ports** panel, add port `8000` if it is not listed, then open its forwarded address.
+
 ### Production URL
 
-Pending deployment. After verification, record the public URL here and in the repository’s **About → Website** field. With direct VPS access, the URL takes the form `http://<VPS_PUBLIC_IP>:8000`.
+<https://symmetrical-couscous-565v5pvgr5924g44-8000.app.github.dev>
+
+The address works only while the codespace is running. It is private to the repository owner unless the port is made public.
 
 ### Assignment 3 evidence
 
-Save screenshots of the Git and Docker version checks, repository clone, Docker image build, running container, and successful public browser or API response in `docs/screenshots/`. Record what happened during deployment in `docs/notes.md`.
+- [Git and Docker versions](docs/screenshots/deploy-01-versions.png)
+- [Repository clone](docs/screenshots/deploy-02-clone.png)
+- [Docker build](docs/screenshots/deploy-03-build.png)
+- [Running container](docs/screenshots/deploy-04-running.png)
+- [Application in the browser](docs/screenshots/deploy-05-browser.png)
+
+The [technical notes](docs/notes.md) describe the problems met during deployment.
